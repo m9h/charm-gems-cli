@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from ._common import aff2axcodes, axcode_long, fsl_print, load_image
+from ._common import aff2axcodes, axcode_long, fsl_print, is_label_volume, load_image
 
 
 USAGE = """\
@@ -58,6 +58,7 @@ def main(argv: list[str] | None = None) -> int:
     spacing = np.linalg.norm(affine[:3, :3], axis=0)
     axcodes = aff2axcodes(affine)
     is_integer = np.issubdtype(buf.dtype, np.integer)
+    label_volume = is_label_volume(buf)
 
     summary: dict[str, object] = {
         "filename": str(path),
@@ -78,8 +79,8 @@ def main(argv: list[str] | None = None) -> int:
             summary["max"] = float(buf[finite].max())
             summary["mean"] = float(buf[finite].mean())
 
-    if args.show_labels and is_integer and buf.max() <= 65535:
-        labels, counts = np.unique(buf, return_counts=True)
+    if args.show_labels and label_volume:
+        labels, counts = np.unique(buf.astype(np.int64), return_counts=True)
         summary["labels"] = {int(k): int(v) for k, v in zip(labels, counts)}
 
     if args.as_json:

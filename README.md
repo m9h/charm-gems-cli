@@ -9,9 +9,10 @@ FSL-style command-line binaries for [`charm-gems`](https://github.com/simnibs/ch
 | Binary | Wraps | Status |
 |---|---|---|
 | `cgemsinfo` | `KvlImage` | shipped (v0.1) |
-| `cgemsgmm`  | `KvlGMM` + `KvlEMSegmenter` (intensity-only) | reserved |
-| `cgemsseg`  | full atlas-prior segmentation | reserved (needs CHARM atlas distribution) |
-| `cgemsmesh` | `KvlMesh` / `KvlMeshCollection` | reserved |
+| `cgemsmesh` | `KvlMesh`, `KvlMeshCollection` | reserved |
+| `cgemsreg`  | `KvlAffineRegistration`, `KvlRigidRegistration` | reserved |
+
+**Note on missing classes.** `KvlGMM` and `KvlEMSegmenter` (the GMM-EM tissue clustering primitives) are *not* exposed in `charm-gems` v1.3.3 — only `KvlCostAndGradientCalculator`. Full atlas-prior segmentation also requires the CHARM atlas, which isn't shipped with `charm-gems` (it lives in SimNIBS' `simnibs/resources/templates/`).
 
 ## Install
 

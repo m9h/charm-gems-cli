@@ -20,10 +20,12 @@ test = ["pytest>=8"]
 
 [project.scripts]
 cgemsinfo = "charm_gems_cli.info:main"
-# Reserved for future commands:
-# cgemsgmm  = "charm_gems_cli.gmm:main"     # intensity GMM clustering
-# cgemsseg  = "charm_gems_cli.seg:main"     # atlas-prior segmentation
+# Reserved for future commands. v1.3.3 charm-gems exposes:
+#   KvlImage, KvlMesh, KvlMeshCollection, KvlOptimizer, KvlTransform,
+#   KvlAffineRegistration, KvlRigidRegistration, KvlCostAndGradientCalculator
+# (Note: KvlGMM and KvlEMSegmenter are *not* in the public bindings.)
 # cgemsmesh = "charm_gems_cli.mesh:main"    # KvlMesh ops
+# cgemsreg  = "charm_gems_cli.reg:main"     # KvlAffineRegistration / KvlRigidRegistration
 
 [project.urls]
 Homepage = "https://github.com/m9h/charm-gems-cli"
