@@ -20,9 +20,9 @@ FSL-style command-line binaries for [`charm-gems`](https://github.com/simnibs/ch
 pip install charm-gems-cli
 ```
 
-Requires **Python 3.10 or 3.11** — upstream `charm-gems` only publishes manylinux/macOS wheels for cp38–cp311 (PyPI 1.3.3), and the project has been dormant since Sept 2024. Newer Pythons would have to build from source.
+Requires **Python 3.10 or newer**. Upstream `charm-gems` only publishes wheels for cp38–cp311 on PyPI (v1.3.3), so newer Python versions must build it from source.
 
-`charm-gems` itself is a transitive dependency. On macOS you may prefer to install via Homebrew (`brew install m9h/neuro/charm-gems`) and then `pip install charm-gems-cli` into the same Python.
+On macOS, you should install via Homebrew (`brew install m9h/neuro/charm-gems`) which handles the source build for modern Pythons (including 3.13), and then install this package.
 
 ## cgemsinfo
 
